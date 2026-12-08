@@ -1,8 +1,10 @@
 {
   "name": "Lab 05E - Java Graphics",
 
-  // Microsoft's Java image already has the JDK installed, so no Java "feature" has to be built.
-  "image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
+  // Microsoft's Java 21 image (JDK preinstalled), with one fix applied; see Dockerfile.
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
 
   "features": {
     // A lightweight virtual desktop. Swing windows appear here, and students view it in the browser.

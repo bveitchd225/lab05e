@@ -1,0 +1,7 @@
+{
+  // Keep the Chat sidebar (secondary side bar) closed when the codespace first opens.
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+
+  // Don't open the Welcome page; devcontainer.json opens Lab05E.java instead.
+  "workbench.startupEditor": "none"
+}
