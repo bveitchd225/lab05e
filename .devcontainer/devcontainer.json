@@ -1,0 +1,51 @@
+{
+  "name": "Lab 05E - Java Graphics",
+
+  // Microsoft's Java image already has the JDK installed, so no Java "feature" has to be built.
+  "image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
+
+  "features": {
+    // A lightweight virtual desktop. Swing windows appear here, and students view it in the browser.
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "noPassword",
+      "webPort": "6080",
+      "vncPort": "5901"
+    }
+  },
+
+  "containerEnv": {
+    "DISPLAY": ":1"
+  },
+
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "Desktop (Swing window)",
+      "onAutoForward": "openPreview"
+    },
+    "5901": {
+      "label": "VNC",
+      "onAutoForward": "silent"
+    }
+  },
+
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["Lab05E.java"]
+    },
+    "vscode": {
+      // Only the two extensions needed to edit and run Java, not the full 6-extension Java Pack.
+      "extensions": [
+        "redhat.java",
+        "vscjava.vscode-java-debug"
+      ],
+      "settings": {
+        "java.server.launchMode": "Standard",
+        "java.configuration.checkProjectSettingsExclusions": false,
+        "java.help.firstView": "none",
+        "java.help.showReleaseNotes": false,
+        "redhat.telemetry.enabled": false
+      }
+    }
+  }
+}
